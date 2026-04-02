@@ -1,7 +1,7 @@
 # Implementation Summary
 
 ## Project Overview
-IndeNship is a full-stack multi-role authentication application built with React, Firebase, and Brevo. The system enables students and teachers to register, while admins review and approve registrations with automated email notifications.
+IndeNship is a full-stack multi-role authentication application built with React, Firebase, and EmailJS. The system enables students and teachers to register, while admins review and approve registrations with automated email notifications.
 
 ## Architecture
 
@@ -9,13 +9,12 @@ IndeNship is a full-stack multi-role authentication application built with React
 ```
 src/
 ├── config/
-│   ├── firebase.js          # Firebase initialization
-│   └── brevo.js             # Brevo API configuration
+│   └── firebase.js          # Firebase initialization
 ├── context/
 │   └── AuthContext.js       # Authentication state management
 ├── services/
 │   ├── firebaseService.js   # Firestore CRUD operations
-│   └── brevoService.js      # Email sending functions
+│   └── brevoService.js      # EmailJS integration for email sending
 ├── hooks/
 │   └── useUserData.js       # Custom hook for user data fetching
 ├── components/

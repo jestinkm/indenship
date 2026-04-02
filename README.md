@@ -6,7 +6,7 @@ A full-stack React application with role-based user authentication, admin approv
 
 - **Multi-Role Authentication**: Students and Teachers sign up with role selection
 - **Admin Approval System**: Admins review and approve/reject new registrations
-- **Email Notifications**: Automated emails via Brevo for approvals and rejections
+- **Email Notifications**: Automated emails via EmailJS for approvals and rejections
 - **Protected Routes**: Role-based access control on sensitive pages
 - **Firebase Integration**: Secure authentication and Firestore database
 - **Responsive UI**: Modern design with Tailwind CSS and Framer Motion animations
@@ -17,7 +17,7 @@ A full-stack React application with role-based user authentication, admin approv
 # 1. Install dependencies
 npm install
 
-# 2. Create .env.local with Firebase and Brevo keys
+# 2. Create .env.local with Firebase and EmailJS keys
 # See QUICKSTART.md for detailed instructions
 
 # 3. Start development server
@@ -43,14 +43,14 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 | Animations | Framer Motion |
 | Authentication | Firebase Auth |
 | Database | Firestore |
-| Email Service | Brevo (Sendinblue) API |
+| Email Service | EmailJS |
 | HTTP Client | Axios |
 
 ## Project Structure
 
 ```
 src/
-├── config/          # Firebase & Brevo configuration
+├── config/          # Firebase configuration
 ├── context/         # Auth state management
 ├── services/        # Database & email services
 ├── hooks/           # Custom React hooks
@@ -97,7 +97,9 @@ REACT_APP_FIREBASE_PROJECT_ID=your_project_id
 REACT_APP_FIREBASE_STORAGE_BUCKET=your_bucket
 REACT_APP_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 REACT_APP_FIREBASE_APP_ID=your_app_id
-REACT_APP_BREVO_API_KEY=your_brevo_api_key
+REACT_APP_EMAILJS_SERVICE_ID=service_xxxxxx
+REACT_APP_EMAILJS_TEMPLATE_ID=template_7kl3a9p
+REACT_APP_EMAILJS_PUBLIC_KEY=PQnnhKVLFzCLlyDcv
 REACT_APP_SUPPORT_EMAIL=support@indenship.com
 ```
 
@@ -148,9 +150,9 @@ See [.env.example](./.env.example) for reference.
 - Visit [Firebase Console](https://console.firebase.google.com)
 - Read [Firebase Documentation](https://firebase.google.com/docs)
 
-### Brevo Integration
-- Visit [Brevo Dashboard](https://app.brevo.com)
-- Read [Brevo API Docs](https://developers.brevo.com/reference)
+### EmailJS Integration
+- Visit [EmailJS Dashboard](https://dashboard.emailjs.com)
+- Read [EmailJS Documentation](https://www.emailjs.com/docs/)
 
 ## Troubleshooting
 
@@ -160,9 +162,10 @@ See [.env.example](./.env.example) for reference.
 - Restart dev server after adding variables
 
 ### "Cannot send emails"
-- Verify Brevo API key is correct
-- Check email templates exist in Brevo
-- Verify template IDs match in `src/services/brevoService.js`
+- Verify EmailJS credentials in `.env.local`
+- Check email service is connected in EmailJS dashboard
+- Ensure template ID and variable names match
+- Verify public key is correct
 
 ### "Admin dashboard is empty"
 - Ensure logged in user has `role: "admin"`

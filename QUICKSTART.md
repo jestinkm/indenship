@@ -12,11 +12,16 @@ npm install
 4. Create a Firestore Database
 5. Get your config from Project Settings
 
-## 3. Create Brevo Account
-1. Sign up at [Brevo](https://www.brevo.com)
-2. Go to Settings → SMTP & API
-3. Generate API key
-4. Create 4 email templates (note the template IDs)
+## 3. Setup EmailJS
+1. Go to [EmailJS](https://www.emailjs.com)
+2. Create a new account or log in
+3. Add an email service (Gmail, Outlook, etc.)
+4. Create an email template with variables:
+   - `{{to_email}}` - recipient email
+   - `{{user_name}}` - user's name
+   - `{{email_type}}` - type of email (approval, rejection, etc.)
+   - `{{login_link}}`, `{{rejection_reason}}`, etc.
+5. Get your Service ID, Template ID, and Public Key
 
 ## 4. Set Environment Variables
 Create a `.env.local` file in the root:
@@ -28,7 +33,9 @@ REACT_APP_FIREBASE_PROJECT_ID=your_project_id
 REACT_APP_FIREBASE_STORAGE_BUCKET=your_bucket
 REACT_APP_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 REACT_APP_FIREBASE_APP_ID=your_app_id
-REACT_APP_BREVO_API_KEY=your_api_key
+REACT_APP_EMAILJS_SERVICE_ID=service_xxxxxx
+REACT_APP_EMAILJS_TEMPLATE_ID=template_7kl3a9p
+REACT_APP_EMAILJS_PUBLIC_KEY=PQnnhKVLFzCLlyDcv
 REACT_APP_SUPPORT_EMAIL=support@indenship.com
 ```
 
@@ -81,9 +88,10 @@ users (collection)
 - Check user's `role` is "admin" and `status` is "approved" in Firestore
 
 **"Emails not sending"**
-- Verify Brevo API key is correct
-- Check template IDs match in `brevoService.js`
-- Ensure Brevo account is active
+- Verify EmailJS credentials in `.env.local`
+- Check template ID matches in EmailJS dashboard
+- Ensure email service is connected in EmailJS
+- Check email template has correct variable names
 
 ## Next Steps
 - Customize email templates in Brevo

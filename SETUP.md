@@ -16,16 +16,16 @@ A comprehensive full-stack application with role-based authentication, admin app
 - **Frontend**: React 19, React Router v7, Framer Motion
 - **Styling**: Tailwind CSS
 - **Backend**: Firebase (Authentication & Firestore)
-- **Email Service**: Brevo (Sendinblue) API
+- **Email Service**: EmailJS
 - **HTTP Client**: Axios
 
 ## Project Structure
 
 ```
 src/
-├── config/          # Firebase and Brevo configuration
+├── config/          # Firebase configuration
 ├── context/         # AuthContext for state management
-├── services/        # Firebase and Brevo service functions
+├── services/        # Firebase and EmailJS service functions
 ├── hooks/           # Custom React hooks (useUserData)
 ├── components/      # Reusable components (ProtectedRoute, Navigation)
 ├── pages/           # Page components (Login, Signup, Dashboard, Admin)
@@ -40,7 +40,7 @@ src/
 - Node.js (v14 or higher)
 - npm or yarn package manager
 - Firebase project
-- Brevo account with API key
+- EmailJS account with email service configured
 
 ### 2. Installation
 
@@ -70,19 +70,25 @@ REACT_APP_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 REACT_APP_FIREBASE_APP_ID=your_app_id
 ```
 
-### 4. Brevo Setup
+### 4. EmailJS Setup
 
-1. Create an account at https://www.brevo.com
-2. Generate an API key from your account settings
-3. Create email templates for:
-   - Verification email (Template ID: 1)
-   - Approval email (Template ID: 2)
-   - Rejection email (Template ID: 3)
-   - Admin notification (Template ID: 4)
-4. Add to `.env.local`:
+1. Create an account at https://www.emailjs.com
+2. Add an email service (Gmail, Outlook, SendGrid, etc.)
+3. Verify your email service connection
+4. Create an email template with the following variables:
+   - `{{to_email}}` - recipient email address
+   - `{{user_name}}` - user's full name
+   - `{{email_type}}` - type: "approval", "rejection", "verification", "admin_notification"
+   - `{{login_link}}` - link to login page
+   - `{{rejection_reason}}` - reason for rejection
+   - `{{user_role}}` - user's role (student, teacher)
+5. Get your Service ID, Template ID, and Public Key from EmailJS dashboard
+6. Add to `.env.local`:
 
 ```env
-REACT_APP_BREVO_API_KEY=your_api_key
+REACT_APP_EMAILJS_SERVICE_ID=service_xxxxxx
+REACT_APP_EMAILJS_TEMPLATE_ID=template_7kl3a9p
+REACT_APP_EMAILJS_PUBLIC_KEY=PQnnhKVLFzCLlyDcv
 REACT_APP_SUPPORT_EMAIL=support@indenship.com
 ```
 
